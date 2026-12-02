@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Components Without Borders: Reworking Pester with AI"
+title: "Reworking Your Code with AI"
 date: 2026-12-02 09:00:00 -0500
 categories: powershell ai open-source
 tags: [PowerShell, AI, Pester, Open Source, Components Without Borders]
-description: "What if an AI could inspect an existing codebase, pull out the behavior you need, and reshape it for your workflow? A Pester experiment makes the idea concrete."
+description: "Components Without Borders: Adapt useful pieces of existing code to your workflow with AI."
 image: /images/posts/components-without-borders-pester.png
 ---
 
