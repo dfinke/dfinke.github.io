@@ -125,9 +125,29 @@ pre, code { background: var(--mag-code); color: var(--mag-code-ink); border-colo
 pre { padding: 20px; line-height: 1.65; overflow-x: auto; }
 pre code { padding: 0; }
 .highlight { background: var(--mag-code); }
-html[data-theme="dark"] .highlight * { color: var(--mag-code-ink); }
-html[data-theme="dark"] .highlight .c, html[data-theme="dark"] .highlight .c1 { color: #9aaac1; }
-html[data-theme="dark"] .highlight .s, html[data-theme="dark"] .highlight .s1, html[data-theme="dark"] .highlight .s2 { color: #a7e6c5; }
+html[data-theme="dark"] .magazine-post__content pre,
+html[data-theme="dark"] .magazine-post__content code,
+html[data-theme="dark"] .magazine-post__content .highlight,
+html[data-theme="dark"] .magazine-post__content .highlighter-rouge .highlight {
+  background-color: var(--mag-code);
+  color: var(--mag-code-ink);
+}
+html[data-theme="dark"] .magazine-post__content .highlight * {
+  background-color: transparent;
+  color: var(--mag-code-ink);
+}
+html[data-theme="dark"] .magazine-post__content .highlight .c,
+html[data-theme="dark"] .magazine-post__content .highlight .c1 { color: #9aaac1; }
+html[data-theme="dark"] .magazine-post__content .highlight .s,
+html[data-theme="dark"] .magazine-post__content .highlight .s1,
+html[data-theme="dark"] .magazine-post__content .highlight .s2 { color: #a7e6c5; }
+html[data-theme="dark"] .magazine-post__content .highlight .k,
+html[data-theme="dark"] .magazine-post__content .highlight .kd,
+html[data-theme="dark"] .magazine-post__content .highlight .kn { color: #c4a7ff; }
+html[data-theme="dark"] .magazine-post__content .highlight .nf,
+html[data-theme="dark"] .magazine-post__content .highlight .nb { color: #8ac7ff; }
+html[data-theme="dark"] .magazine-post__content .highlight .mi,
+html[data-theme="dark"] .magazine-post__content .highlight .mf { color: #f2bd72; }
 table { display: block; overflow-x: auto; color: var(--mag-ink); border-color: var(--mag-rule); }
 table th, table td { border-color: var(--mag-rule); } table th, table tr:nth-child(even) { background: var(--mag-subtle); }
 .magazine-archive__list { list-style: none; margin: 25px 0; }
