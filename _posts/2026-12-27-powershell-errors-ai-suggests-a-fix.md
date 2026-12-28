@@ -74,7 +74,7 @@ This is an early preview. Error detection is best effort, and some errors inside
 
 ## Try it
 
-After the module is published to the PowerShell Gallery, install and start it in PowerShell 7.2 or later:
+Install PSAutoFix from the PowerShell Gallery and start it in PowerShell 7.2 or later:
 
 ```powershell
 Install-Module PSAutoFix -Scope CurrentUser
