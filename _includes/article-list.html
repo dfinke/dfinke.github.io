@@ -5,7 +5,9 @@
     {% assign key = post.url | split: '/' | last | remove: '.html' %}
     {% assign image = post.image | default: site.data.article_images[key] %}
     {% assign caption = project.caption | default: post.description %}
-    {% if caption == post.title %}{% assign caption = nil %}{% endif %}
+    {% unless image and caption contains ' ' and caption != post.title %}
+      {% assign caption = nil %}
+    {% endunless %}
     <li{% if year != previous_year %} class="year-start"{% endif %}>
       <time datetime="{{ post.date | date_to_xmlschema }}">
         <span>{% if year != previous_year %}{{ year }}{% endif %}</span>
