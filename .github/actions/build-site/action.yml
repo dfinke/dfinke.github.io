@@ -1,0 +1,22 @@
+name: Build the Jekyll site
+description: Install locked gems and generate the production site
+runs:
+  using: composite
+  steps:
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.4'
+        bundler-cache: true
+    - name: Build and check generated pages
+      shell: bash
+      env:
+        JEKYLL_ENV: production
+        BUNDLE_FROZEN: 'true'
+        TZ: UTC
+      run: |
+        bundle exec jekyll build --trace
+        for file in index.html archive/index.html projects/index.html feed.xml assets/main.css assets/home.css assets/home.js; do
+          test -s "_site/$file"
+        done
+        grep -q 'data-image=' _site/index.html
+        grep -q '<article>' _site/index.html

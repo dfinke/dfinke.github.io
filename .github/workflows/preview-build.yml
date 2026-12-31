@@ -10,6 +10,10 @@ on:
       - "_posts/**"
       - "images/**"
       - "_config.yml"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - ".github/actions/build-site/**"
+      - ".github/workflows/jekyll.yml"
       - ".github/workflows/preview-build.yml"
 permissions:
   contents: read
@@ -17,14 +21,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
+        uses: ./.github/actions/build-site
       - name: Save reviewable site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: redesigned-site
           path: _site
