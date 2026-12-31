@@ -16,8 +16,8 @@
     })();
   </script>
   {%- seo -%}
-  {% if page.layout == 'home' %}
-  <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+  {% if page.layout == 'home' or page.layout == 'archive' %}
+  <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ site.time | date: "%s" }}">
   {% else %}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="stylesheet" href="{{ "/assets/magazine.css" | relative_url }}?v={{ site.time | date: "%Y%m%d%H%M%S" }}-dark-code-fix">

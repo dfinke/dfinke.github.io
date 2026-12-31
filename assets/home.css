@@ -94,3 +94,16 @@ details li { margin: 8px 0 }
   article img { width: 100%; height: auto; max-height: 250px; object-position: left }
 }
 @media (prefers-reduced-motion: reduce) { figure { transition: none } }
+.back { display: inline-block; margin-bottom: 24px }
+main#latest { margin-top: 28px }
+.year-start:not(:first-child) { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 24px }
+.year-start time span { color: var(--mint) }
+.excerpt { padding: 6%; border: 1px solid var(--rule); background: #142142; border-radius: 6px }
+.excerpt small { color: var(--mint); font: 14px Consolas, monospace }
+.excerpt strong { display: block; color: var(--white); font-size: clamp(19px, 1.65vw, 26px); line-height: 1.25; margin: 18px 0 }
+.excerpt pre { background: #09132b; color: #b9eae3; padding: 16px; margin: 0; font: 14px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+.excerpt p { font-size: 17px }
+.excerpt, .excerpt pre { overflow: hidden; max-height: 42vh }
+.excerpt pre { max-height: 20vh }
+figure:has(.excerpt) figcaption { display: none }
+figure > p:empty { display: none }

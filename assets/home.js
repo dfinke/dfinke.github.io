@@ -1,25 +1,41 @@
 (() => {
   const desktop = matchMedia('(min-width: 1150px)');
   const preview = document.querySelector('#latest figure');
-  const image = preview.querySelector('img');
+  const thumbnail = preview.querySelector('.thumbnail');
+  const title = preview.querySelector('figcaption');
+  const caption = preview.querySelector(':scope > p');
+  let active;
 
   function hide() {
+    active = null;
     preview.classList.remove('visible');
-    image.onload = null;
   }
 
   function show(link) {
-    hide();
     if (!desktop.matches) return;
-    image.onload = () => {
-      preview.querySelector('figcaption').textContent = link.dataset.title;
-      preview.querySelector('p').textContent = link.dataset.caption;
+    active = link;
+    preview.classList.remove('visible');
+
+    function display(content) {
+      if (active !== link) return;
+      thumbnail.replaceChildren(...(content ? [content] : []));
+      title.textContent = link.dataset.title;
+      caption.textContent = link.dataset.caption;
       preview.classList.add('visible');
-    };
+    }
+
+    if (!link.dataset.image) {
+      display(link.parentElement.querySelector('template').content.cloneNode(true));
+      return;
+    }
+    const image = new Image();
+    image.alt = '';
+    image.onload = () => display(image);
+    image.onerror = () => display();
     image.src = link.dataset.image;
   }
 
-  document.querySelectorAll('#latest a[data-image]').forEach(link => {
+  document.querySelectorAll('#latest a[data-title]').forEach(link => {
     link.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') show(link);
     });

@@ -1,0 +1,36 @@
+<ol>
+  {% for post in site.posts limit:include.limit %}
+    {% assign year = post.date | date: '%Y' %}
+    {% assign project = site.data.home_projects | where: 'slug', post.slug | first %}
+    {% assign key = post.url | split: '/' | last | remove: '.html' %}
+    {% assign image = post.image | default: site.data.article_images[key] %}
+    {% assign caption = project.caption | default: post.description %}
+    {% if caption == post.title %}{% assign caption = nil %}{% endif %}
+    <li{% if year != previous_year %} class="year-start"{% endif %}>
+      <time datetime="{{ post.date | date_to_xmlschema }}">
+        <span>{% if year != previous_year %}{{ year }}{% endif %}</span>
+        {{ post.date | date: '%b %d' }}
+      </time>
+      <a href="{{ post.url | relative_url }}"
+         {% if image %}data-image="{{ image | relative_url | escape }}"{% endif %}
+         data-title="{{ project.name | default: post.title | escape }}"
+         data-caption="{{ caption | escape }}">{{ post.title | escape }}</a>
+      {% unless image %}
+      <template>
+        <div class="excerpt">
+          <small>Doug Finke &nbsp; · &nbsp; {{ post.date | date: '%B %d, %Y' }}</small>
+          <strong>{{ post.title | escape }}</strong>
+          {% if post.content contains '<pre' %}
+            {% assign code = post.content | split: '<pre' | slice: 1 | first | split: '</pre>' | first %}
+            <pre>{{ code | prepend: '<pre' | strip_html | strip | truncate: 550 }}</pre>
+          {% else %}
+            <p>{{ post.content | strip_html | strip | truncate: 300 }}</p>
+          {% endif %}
+        </div>
+      </template>
+      {% endunless %}
+    </li>
+    {% assign previous_year = year %}
+  {% endfor %}
+</ol>
+<figure aria-hidden="true"><div class="thumbnail"></div><figcaption></figcaption><p></p></figure>

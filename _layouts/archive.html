@@ -1,0 +1,17 @@
+---
+---
+<!doctype html>
+<html lang="en">
+{% include head.html %}
+<body>
+  <header>
+    <a class="back" href="{{ '/' | relative_url }}">← Doug Finke</a>
+    <h1>All articles</h1>
+  </header>
+  <main id="latest">
+    {% include article-list.html limit=site.posts.size %}
+  </main>
+  <footer><a href="{{ '/' | relative_url }}">← Back home</a></footer>
+  <script src="{{ '/assets/home.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
+</body>
+</html>
