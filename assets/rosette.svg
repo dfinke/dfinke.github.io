@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-165 -165 330 330" fill="none" stroke-width=".8">
+  <defs>
+    <path id="hex" d="M0 0 40.5 70.15H121.5L162 0 121.5-70.15H40.5Z"/>
+    <g id="quarter">
+      <use href="#hex"/><use href="#hex" transform="rotate(30)"/><use href="#hex" transform="rotate(60)"/>
+    </g>
+    <g id="ring">
+      <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+      <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <use href="#ring" stroke="#295273"/>
+  <use href="#ring" stroke="#295273" transform="rotate(15)"/>
+  <use href="#ring" stroke="#418288" transform="scale(.65)" stroke-width="1.2"/>
+</svg>

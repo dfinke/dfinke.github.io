@@ -16,8 +16,12 @@
     })();
   </script>
   {%- seo -%}
+  {% if page.layout == 'home' %}
+  <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+  {% else %}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="stylesheet" href="{{ "/assets/magazine.css" | relative_url }}?v={{ site.time | date: "%Y%m%d%H%M%S" }}-dark-code-fix">
+  {% endif %}
   {%- feed_meta -%}
   {%- if jekyll.environment == 'production' and site.google_analytics -%}
     {%- include google-analytics.html -%}

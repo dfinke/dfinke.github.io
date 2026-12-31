@@ -1,79 +1,83 @@
 ---
-layout: default
 ---
-{% assign featured = site.posts.first %}
-<section class="forge-hero" aria-labelledby="home-title">
-  <div class="wrapper">
-    <p class="eyebrow"><span class="status-dot"></span> Practical agentic engineering</p>
-    <h1 id="home-title">Build agents like systems,<br>not demos.</h1>
-    <p class="hero-dek">Notes from the workshop on harnesses, orchestration, and working AI systems. PowerShell is my lab because it gets out of the way.</p>
-    <div class="hero-meta"><span>By Doug Finke</span><span>Author &amp; automation builder</span></div>
-  </div>
-</section>
-
-<div class="wrapper forge-layout">
-  <div class="forge-main">
-    <section class="outcomes panel" aria-labelledby="outcomes-heading">
-      <p class="eyebrow">From idea to implementation</p>
-      <h2 id="outcomes-heading">What will you build next?</h2>
-      <ul class="outcome-list">
-        <li>Give agents useful, focused tools</li>
-        <li>Design inspectable agent harnesses</li>
-        <li>Connect AI to PowerShell workflows</li>
-        <li>Evaluate models on real work</li>
-      </ul>
+<!doctype html>
+<html lang="en">
+{% include head.html %}
+<body>
+  <a class="skip" href="#latest">Skip to articles</a>
+  <header>
+    <h1>Doug Finke</h1>
+    <p class="tagline">Researching the optimal. Implementing the practical.</p>
+    <p class="intro">I build tools for developers. Lately I’ve been giving AI agents a PowerShell prompt and seeing what they can do.</p>
+    <nav aria-label="About Doug">
+      <a href="https://github.com/dfinke">GitHub</a>
+      <a href="https://www.youtube.com/@dougfinke/videos">YouTube</a>
+      <a href="https://www.skool.com/agentic-ai-forge">Agentic AI Forge</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+  </header>
+  <main>
+    <section id="latest">
+      <h2>Recently written</h2>
+      <ol>
+        {% for post in site.posts limit:9 %}
+          {% assign year = post.date | date: '%Y' %}
+          {% assign project = site.data.home_projects | where: 'slug', post.slug | first %}
+          <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+              <span>{% if year != previous_year %}{{ year }}{% endif %}</span>
+              {{ post.date | date: '%b %d' }}
+            </time>
+            <a href="{{ post.url | relative_url }}"
+              {% if post.image %}
+              data-image="{{ post.image | relative_url | escape }}"
+              data-title="{{ project.name | default: post.title | escape }}"
+              data-caption="{{ project.caption | default: post.description | escape }}"
+              {% endif %}>{{ post.title | escape }}</a>
+          </li>
+          {% assign previous_year = year %}
+        {% endfor %}
+      </ol>
+      <a class="archive" href="{{ '/archive/' | relative_url }}">All articles →</a>
+      <figure aria-hidden="true"><img alt=""><figcaption></figcaption><p></p></figure>
     </section>
-
-    {% if featured %}
-    <section class="featured panel" aria-labelledby="featured-heading">
-      <div class="section-label"><span class="eyebrow">Start here</span><span class="badge">Featured article</span></div>
-      <h2 id="featured-heading"><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
-      <p>{{ featured.description | default: featured.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
-      <div class="article-bottom"><time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%b %-d, %Y" }}</time><a class="text-link" href="{{ featured.url | relative_url }}">Read the article <span aria-hidden="true">↗</span></a></div>
+    <section id="projects">
+      <h2>Things I’ve built</h2>
+      {% for item in site.data.home_projects %}
+        {% assign article = site.posts | where: 'slug', item.slug | first %}
+        {% if article %}
+        <article>
+          <a href="{{ article.url | relative_url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ article.image | relative_url }}" alt=""></a>
+          <div>
+            <h3><a href="{{ article.url | relative_url }}">{{ item.name }}</a></h3>
+            <p>{{ item.description }}</p>
+            <nav aria-label="{{ item.name }}">
+              <a href="{{ item.url }}">{{ item.action }}</a>
+              <a href="{{ article.url | relative_url }}">Article</a>
+              <a href="https://github.com/dfinke/{{ item.repo }}">GitHub</a>
+            </nav>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
     </section>
-    {% endif %}
-
-    <section class="panel" aria-labelledby="projects-heading">
-      <p class="eyebrow">From the workshop</p>
-      <h2 id="projects-heading">Projects I'm building</h2>
-      <p>Explore practical AI tools, experiments, and developer projects I've built with AI.</p>
-      <p><a class="text-link" href="{{ '/projects/' | relative_url }}">View the project index <span aria-hidden="true">↗</span></a></p>
-    </section>
-
-    <section id="topics" class="topic-section" aria-labelledby="topics-heading">
-      <div class="section-heading"><div><p class="eyebrow">Explore the work</p><h2 id="topics-heading">Choose a build path</h2></div><span class="quiet">3 topic collections</span></div>
-      <p class="section-intro">Follow a topic through practical articles and experiments.</p>
+    <section id="topics">
+      <h2>Build paths</h2>
       {% for topic in site.data.build_paths %}
         {% include build-path.html topic=topic %}
       {% endfor %}
     </section>
-
-    <section id="latest" class="latest-section" aria-labelledby="latest-heading">
-      <div class="section-heading"><div><p class="eyebrow">From the notebook</p><h2 id="latest-heading">Latest articles</h2></div><a class="text-link" href="{{ '/archive/' | relative_url }}">Full archive <span aria-hidden="true">↗</span></a></div>
-      <div class="article-list">
-        {% for post in site.posts offset:1 limit:5 %}
-        <article class="article-row">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 145 }}</p></div>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </article>
-        {% endfor %}
-      </div>
-    </section>
-  </div>
-
-  <aside class="forge-sidebar" aria-label="Continue building">
-    <div class="community-card panel">
-      <img src="{{ '/images/site/agentic-ai-forge-banner.png' | relative_url }}" alt="Agentic AI Forge — AI automation, code generation, the AI workshop" width="1408" height="768">
-      <div class="community-body">
-        <p class="eyebrow">The workshop continues</p>
-        <h2>Agentic AI Forge</h2>
-        <p>Go deeper with a community of builders working on practical AI systems.</p>
-        <a class="button button-primary" href="https://www.skool.com/agentic-ai-forge" target="_blank" rel="noopener noreferrer">Explore the Forge <span aria-hidden="true">↗</span></a>
-        <ul class="community-benefits"><li>Agent harnesses &amp; orchestration</li><li>Software factories &amp; automation</li><li>Hands-on AI engineering</li></ul>
-        <div class="community-links"><a href="https://www.meetup.com/nycpowershellmeetup" target="_blank" rel="noopener noreferrer">Attend a public livestream <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@dougfinke/videos" target="_blank" rel="noopener noreferrer">Watch recordings <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </div>
-    <div class="author-note"><span class="author-monogram" aria-hidden="true">df</span><div><strong>A note from Doug</strong><p>Researching the optimal;<br>implementing the practical.</p><a class="text-link" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">↗</span></a></div></div>
-  </aside>
-</div>
+  </main>
+  <footer>
+    <nav aria-label="More from Doug">
+      <a href="{{ '/ai-muckers/' | relative_url }}">AI Muckers</a>
+      <a href="https://dfinke.github.io/dougfinke.dev/">Tools</a>
+      <a href="https://www.meetup.com/nycpowershellmeetup">Talks</a>
+      <a href="https://www.amazon.com/Windows-PowerShell-Developers-Productivity-Application/dp/1449322700">PowerShell for Developers</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="mailto:{{ site.email }}">Contact</a>
+    </nav>
+  </footer>
+  <script src="{{ '/assets/home.js' | relative_url }}"></script>
+</body>
+</html>

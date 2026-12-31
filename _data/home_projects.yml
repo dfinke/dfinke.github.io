@@ -1,0 +1,25 @@
+- name: PowerShell Robotics Lab
+  slug: powershell-robotics-lab
+  description: Drive simulated robots through mazes or draw with a turtle.
+  action: Try it
+  url: https://snowy-mirage-kt8a.here.now/
+  repo: PowerShellRoboticsLab
+  caption: A turtle draws a rosette in 72 strokes.
+- name: PSAutoFix
+  slug: powershell-errors-ai-suggests-a-fix
+  description: Get a suggested fix when a PowerShell command fails.
+  action: Watch the demo
+  url: https://youtu.be/Tq5P43qsKjg
+  repo: PSAutoFix
+- name: ImportExcel
+  slug: declarative-workbooks-in-importexcel
+  description: Create Excel workbooks from PowerShell without Excel.
+  action: Examples
+  url: https://github.com/dfinke/ImportExcel/tree/feature/declarative-workbooks/Examples/DeclarativeWorkbooks
+  repo: ImportExcel
+- name: PSAISuite
+  slug: psaisuite-one-powershell-interface-many-ai-models
+  description: Use one PowerShell interface to compare AI models.
+  action: PowerShell Gallery
+  url: https://www.powershellgallery.com/packages/PSAISuite
+  repo: PSAISuite

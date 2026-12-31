@@ -1,0 +1,96 @@
+:root {
+  color-scheme: dark;
+  --mint: #76e0ca;
+  --muted: #9aaeca;
+  --white: #f4f5ff;
+  --rule: #324364;
+  --margin: max(32px, (100vw - 1220px) / 2);
+  background: #101938;
+}
+body {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 42px 24px;
+  color: #acc9e8;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  background: none;
+}
+body::before, body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  top: 0;
+  right: 0;
+  background: url(rosette.svg) no-repeat 45px -54px / contain;
+  pointer-events: none;
+}
+body::after { top: 475px; left: 0; background-position: -188px center; opacity: .68 }
+h1,h2,h3,p,ol,figure,ul { margin: 0; padding: 0 }
+h1 { font-size: 22px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--white) }
+h2 { font-size: 21px; font-weight: 400; margin-bottom: 23px }
+h3 { font-size: 18px }
+a,summary { color: var(--mint); text-decoration: none; text-underline-offset: 4px }
+a:hover,a:focus-visible,summary:hover { color: var(--mint); text-decoration: underline }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px }
+.skip { position: absolute; left: -500px }
+.skip:focus { left: 16px; top: 8px }
+.tagline { font-size: 15px; color: var(--muted) }
+.intro { font-size: 17px; max-width: 480px; margin: 36px 0 14px }
+nav { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px }
+nav a + a::before { content: "·"; display: inline-block; margin-right: 16px; color: var(--muted) }
+section,footer { margin-top: 46px }
+section + section,footer { border-top: 1px solid var(--rule); padding-top: 34px }
+ol,ul { list-style: none }
+ol li { display: grid; grid-template-columns: 158px 1fr; padding: 3px 0 }
+time { display: flex; gap: 30px; padding: 2px 0 0 20px; font: 14px/1.5 Consolas, monospace; color: var(--muted) }
+time span { width: 4ch }
+li a,h3 a { color: var(--white); font-weight: 600; justify-self: start }
+.archive { display: inline-block; margin: 19px 0 0 158px; font-size: 15px }
+figure { display: none }
+article { display: grid; grid-template-columns: 148px 1fr; gap: 25px; margin: 26px 0 }
+article img { display: block; width: 100%; height: 86px; object-fit: contain; object-position: right }
+article p { margin: 3px 0 9px; font-size: 15px }
+#topics:not(:target) { display: none }
+details { margin: 20px 0 }
+summary { cursor: pointer }
+.path-number,.path-count,.path-chevron { display: none }
+.path-title span { display: block; color: var(--muted); font-size: 14px }
+details li { margin: 8px 0 }
+@media (min-width: 1150px) {
+  body { margin-left: var(--margin); padding-inline: 0 }
+  body::after { background-position-x: calc(var(--margin) - 355px) }
+  figure {
+    display: block;
+    position: fixed;
+    left: calc(var(--margin) + 680px);
+    width: min(624px, calc(100vw - var(--margin) - 720px));
+    top: min(196px, 19vh);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .16s ease;
+  }
+  figure.visible { opacity: 1 }
+  figure img { width: 100%; max-height: 54vh; object-fit: contain; object-position: left; display: block }
+  figcaption { color: var(--white); font-weight: 600; margin: 16px 0 6px }
+  figure p { font-size: 15px }
+}
+@media (max-width: 1149px) {
+  body::before { width: 210px; height: 210px; opacity: .55 }
+  body::after { display: none }
+}
+@media (max-width: 720px) {
+  body { padding: 30px 20px }
+  body::before { width: 150px; height: 150px; opacity: .35 }
+  .intro { margin-top: 24px }
+  section { margin-top: 32px }
+  nav { gap: 7px 14px }
+  nav a + a::before { display: none }
+  ol li { grid-template-columns: 67px 1fr; padding: 8px 0 }
+  time { padding-left: 0; flex-direction: column-reverse; justify-content: flex-end; gap: 0; font-size: 13px }
+  .archive { margin-left: 67px }
+  article { grid-template-columns: 1fr; gap: 10px; margin: 32px 0 }
+  article img { width: 100%; height: auto; max-height: 250px; object-position: left }
+}
+@media (prefers-reduced-motion: reduce) { figure { transition: none } }
